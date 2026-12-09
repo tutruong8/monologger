@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-export default function AddButton({ igdbId }) {
+export default function AddButton({ igdbId, title }) {
     const [isAdding, setIsAdding] = useState(false);
     const [message, setMessage] = useState('');
 
@@ -41,7 +41,7 @@ export default function AddButton({ igdbId }) {
 
     return (
         <div>
-            <button type="button" onClick={handleClick} disabled={isAdding}>
+            <button type="button" onClick={handleClick} disabled={isAdding} aria-label={`Add ${title}`}>
                 {isAdding ? 'Adding...' : 'Add'}
             </button>
             <span aria-live="polite">{message}</span>

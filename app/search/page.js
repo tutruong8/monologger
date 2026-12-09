@@ -27,10 +27,10 @@ export default async function SearchPage({ searchParams }) {
                 <button type="submit">Search</button>
             </form>
             {searchFailed && <p>Search is currently unavailable. Please try again later.</p>}
-            {query ? (
+            {query && !searchFailed ? (
                 <div>
-                    <h2>Results for "{query}"</h2>
-                    {!searchFailed && results.length === 0 ? (
+                    <h2>Results for &quot;{query}&quot;</h2>
+                    {results.length === 0 ? (
                         <p>No games found</p>
                     ) : (
                     <ul className="card-grid">
@@ -46,15 +46,15 @@ export default async function SearchPage({ searchParams }) {
                                 <p>Released: {game.releaseYear}</p>
                             )}
                             <p>{game.platforms.join(', ')}</p>
-                            {session && <AddButton igdbId={game.igdbId} />}
+                            {session && <AddButton igdbId={game.igdbId} title={game.title} />}
                         </li>
                     ))}
                     </ul>
                     )}
                 </div>
-            ) : (
+            ) : !query ? (
                 <p>Enter a search query to find games.</p>
-            )}
+            ) : null}
         </main>
     );
 }

@@ -59,6 +59,10 @@ async function list(user, status) {
 }
 }
 
+async function stats(user) {
+  return getGameEntryStats(user.id);
+}
+
 async function getOne(user, id) {
   const gameEntry = await getGameEntryById(validateId(id), user.id);
   if (!gameEntry) {
@@ -103,5 +107,5 @@ async function remove(user, id) {
 }
 
 export {
-    list, getOne, add, update, remove
+    list, stats, getOne, add, update, remove
 }

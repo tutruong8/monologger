@@ -38,7 +38,7 @@ export default function DeleteButton({id}) {
     return (
         <div>
             <p aria-live="polite">{message}</p>
-            {confirming && !deleting && <p>Delete this game? This can't be undone.</p>}
+            {confirming && !deleting && <p>Delete this game? This can&apos;t be undone.</p>}
             <button type="button" onClick={handleClick} disabled={deleting}>
                 {deleting ? 'Deleting…' : confirming ? 'Confirm delete' : 'Delete'}
             </button>

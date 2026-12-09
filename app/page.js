@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {auth} from '@/auth/auth-config.js';
 import {getCurrentUser} from '@/lib/currentUser.js';
-import {getGameEntryStats} from '@/model/gameEntriesModel.js';
+import {stats} from '@/controllers/gameEntriesController.js';
 
 export default async function Home() {
   const session = await auth();
@@ -22,7 +22,7 @@ export default async function Home() {
   }
 
   const user = await getCurrentUser();
-  const rows = await getGameEntryStats(user.id);
+  const rows = await stats(user);
   const totalEntries = rows.reduce((total, row) => total + Number(row.count), 0);
   const totalHours = rows.reduce((total, row) => total + Number(row.hours || 0), 0);
 
@@ -33,19 +33,19 @@ export default async function Home() {
         <h1>{user.name || user.email}</h1>
         <dl className="stats-grid">
           <div><dt>Games</dt><dd>{totalEntries}</dd></div>
-          <div><dt>Hours played</dt><dd>{totalHours}</dd></div>
+          <div><dt>Hours played</dt><dd>{totalHours.toFixed(1)}</dd></div>
         </dl>
-        <div className="stats-grid status-stats">
+        <dl className="stats-grid status-stats">
           {['backlog', 'playing', 'completed', 'dropped'].map((status) => {
             const row = rows.find((item) => item.status === status);
             return (
-              <div key={status}>
+              <dl key={status}>
                 <dt>{status}</dt>
                 <dd>{row ? Number(row.count) : 0}</dd>
-              </div>
+              </dl>
             );
           })}
-        </div>
+        </dl>
         <Link className="button-link" href="/games">View my games</Link>
       </section>
     </main>

@@ -1,17 +1,7 @@
 import pool from './db.js';
 
-export async function getAllUsers() {
-  const result = await pool.query('SELECT * FROM users');
-  return result.rows;
-}
-
 export async function getUserByGithubId(githubId) {
   const result = await pool.query('SELECT * FROM users WHERE github_id = $1', [githubId]);
-  return result.rows[0];
-}
-
-export async function   deleteUserById(userId) {
-  const result = await pool.query('DELETE FROM users WHERE id = $1', [userId]);
   return result.rows[0];
 }
 
