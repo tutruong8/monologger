@@ -1,3 +1,4 @@
+//based on next-ssr example in CSC372 class
 import NextAuth from "next-auth";
 import GitHub from "next-auth/providers/github";
 import { upsertUser } from "@/model/usersModel";

@@ -1,3 +1,4 @@
+//based on next-ssr example in CSC372 class
 import { auth, signIn, signOut } from '@/auth/auth-config';
 
 export default async function AuthControls() {

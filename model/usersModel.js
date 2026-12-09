@@ -1,3 +1,4 @@
+//based on next-ssr example in CSC372 class
 import pool from './db.js';
 
 export async function getUserByGithubId(githubId) {

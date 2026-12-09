@@ -40,7 +40,7 @@ export default async function SearchPage({ searchParams }) {
                             {game.coverImageId ? (
                                 <img src={getCoverUrl(game.coverImageId)} alt={`${game.title} cover`} width="264" height="374" loading="lazy"/>
                             ) : (
-                                <p>No cover image available</p> //I will add a default cover image later
+                                <img src="/placeholder.jpg" alt={`No cover available for ${game.title}`} width="264" height="374" loading="lazy"/>
                             )}
                             {game.releaseYear && (
                                 <p>Released: {game.releaseYear}</p>
