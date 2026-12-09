@@ -1,69 +1,53 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import {auth} from '@/auth/auth-config.js';
+import {getCurrentUser} from '@/lib/currentUser.js';
+import {getGameEntryStats} from '@/model/gameEntriesModel.js';
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
+export default async function Home() {
+  const session = await auth();
+
+  if (!session?.user) {
+    return (
+      <main>
+        <section className="hero">
+          <p className="eyebrow">Your single game journal</p>
+          <h1>Keep the games you love memorable.</h1>
           <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+            Your backlog is never ending, but the memories you made with the games you did play are ones that should be remembered internally. Now, you can use monologger to keep track of that backlog, save your thoughts, and remember the games you loved. Sign in to get started!
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <Link className="button-link" href="/search">Explore games</Link>
+        </section>
       </main>
-    </div>
+    );
+  }
+
+  const user = await getCurrentUser();
+  const rows = await getGameEntryStats(user.id);
+  const totalEntries = rows.reduce((total, row) => total + Number(row.count), 0);
+  const totalHours = rows.reduce((total, row) => total + Number(row.hours || 0), 0);
+
+  return (
+    <main>
+      <section className="stats-section">
+        <p className="eyebrow">Welcome back</p>
+        <h1>{user.name || user.email}</h1>
+        <dl className="stats-grid">
+          <div><dt>Games</dt><dd>{totalEntries}</dd></div>
+          <div><dt>Hours played</dt><dd>{totalHours}</dd></div>
+        </dl>
+        <div className="stats-grid status-stats">
+          {['backlog', 'playing', 'completed', 'dropped'].map((status) => {
+            const row = rows.find((item) => item.status === status);
+            return (
+              <div key={status}>
+                <dt>{status}</dt>
+                <dd>{row ? Number(row.count) : 0}</dd>
+              </div>
+            );
+          })}
+        </div>
+        <Link className="button-link" href="/games">View my games</Link>
+      </section>
+    </main>
   );
 }

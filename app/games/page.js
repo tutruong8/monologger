@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import {auth} from '@/auth/auth-config.js';
-import AuthControls from '@/app/games/AuthControls.js';
 import {list} from '@/controllers/gameEntriesController.js';
 import {getCurrentUser} from '@/lib/currentUser.js';
 import {getCoverUrl} from '@/lib/covers.js';
@@ -14,7 +13,6 @@ export default async function GamePage({ searchParams }) {
         return (
           <main>
             <h1>My Games</h1>
-            <AuthControls />
             <p>Please sign in to view your games.</p>
           </main>
         );
@@ -42,10 +40,9 @@ export default async function GamePage({ searchParams }) {
     
     return (
         <main>
-            <AuthControls />
             <p>Welcome, {user.name || user.email}!</p>
             <h1>Game Entries</h1>
-            <nav aria-label="Filter by status">
+            <nav className="status-nav" aria-label="Filter by status">
                 <ul>
                     <li><Link href="/games" aria-current={status === '' ? 'page' : undefined}>All</Link></li>
                     <li><Link href="/games?status=backlog" aria-current={status === 'backlog' ? 'page' : undefined}>Backlog</Link></li>
@@ -61,21 +58,22 @@ export default async function GamePage({ searchParams }) {
                     <p>Your backlog is empty. <Link href="/search">Search games</Link> to add one.</p>
                 )
             ) : (
-                <ul>
+                <ul className="card-grid">
                     {gameEntries.map((entry) => (
                         <li key={entry.id}>
-                            <Link href={`/games/${entry.id}`}>
+                            <Link className="game-card" href={`/games/${entry.id}`}>
                                 <h2>{entry.title}</h2>
                                 {entry.cover_image_id ? (
                                     <img src={getCoverUrl(entry.cover_image_id)} alt={`${entry.title} cover`} width="264" height="374" loading="lazy"/>
                                 ) : (
                                     <p>No cover image available</p> //I will add a default cover image later
                                 )}
+                                {entry.release_year && <p>Released: {entry.release_year}</p>}
+                                <p>Status: {entry.status}</p>
+                                <p>Hours Played: {Number(entry.hours_played)}</p>
+                                {entry.rating !== null && <p>Rating: {entry.rating}/10</p>}
+                                {entry.notes && <p className="game-card-notes">Notes: {entry.notes}</p>}
                             </Link>
-                            <p>Status: {entry.status}</p>
-                            <p>Hours Played: {Number(entry.hours_played)}</p>
-                            {entry.rating !== null && <p>Rating: {entry.rating}</p>}
-                            {entry.notes && <p>Notes: {entry.notes}</p>}
                         </li>
                     ))}
                 </ul>

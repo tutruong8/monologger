@@ -1,4 +1,3 @@
-import AuthControls from '@/app/games/AuthControls.js';
 import {searchGames} from '@/lib/igdb.js';
 import {auth} from '@/auth/auth-config.js';
 import {getCoverUrl} from '@/lib/covers.js';
@@ -22,8 +21,7 @@ export default async function SearchPage({ searchParams }) {
     return (
         <main>
             <h1>Search Games</h1>
-            <AuthControls />
-            <form method="GET" action="/search">
+            <form className="search-form" method="GET" action="/search">
                 <input type="text" id="query" name="query" defaultValue={query} placeholder="Search for games..." />
                 <label htmlFor="query" className="sr-only">Search for games</label>
                 <button type="submit">Search</button>
@@ -35,7 +33,7 @@ export default async function SearchPage({ searchParams }) {
                     {!searchFailed && results.length === 0 ? (
                         <p>No games found</p>
                     ) : (
-                    <ul>
+                    <ul className="card-grid">
                          {results.map((game) => (
                         <li key={game.igdbId}>
                             <h3>{game.title}</h3>

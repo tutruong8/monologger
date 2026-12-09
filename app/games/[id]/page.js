@@ -5,7 +5,6 @@ import {getCurrentUser} from '@/lib/currentUser.js';
 import {getOne} from '@/controllers/gameEntriesController.js';
 import {getGame} from '@/lib/igdb.js';
 import {getCoverUrl} from '@/lib/covers.js';
-import AuthControls from '@/app/games/AuthControls.js';
 import EntryForm from './EntryForm.js';
 import DeleteButton from './DeleteButton.js';
 
@@ -16,7 +15,6 @@ export default async function GameDetailPage({ params }) {
         return (
             <main>
                 <h1>Game Details</h1>
-                <AuthControls />
                 <p>Please sign in to view game details.</p>
             </main>
         );
@@ -48,7 +46,6 @@ export default async function GameDetailPage({ params }) {
 
     return (
         <main>
-            <AuthControls />
             <Link href="/games">Back to My Games</Link>
             <article>
                 <h1>{gameEntry.title}</h1>
