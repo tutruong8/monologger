@@ -39,10 +39,10 @@ export default async function Home() {
           {['backlog', 'playing', 'completed', 'dropped'].map((status) => {
             const row = rows.find((item) => item.status === status);
             return (
-              <dl key={status}>
+              <div key={status}>
                 <dt>{status}</dt>
                 <dd>{row ? Number(row.count) : 0}</dd>
-              </dl>
+              </div>
             );
           })}
         </dl>

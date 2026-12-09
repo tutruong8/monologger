@@ -7,7 +7,7 @@ Your singular backlog, now tracked and remembered
 ![The My Games page showing game covers with status, hours and rating](docs/gameLibrary.png)
 ## About
 
-monologger is a application where you can keep track of your video gaming journey. If you play games, chances are you have a backlog of games. Even though you might not get to those games soon, you can at least keep track of them. When you do get to those games, you are able to add them to your library, track your hours, set your play status, rate it from 1 to 10, and write notes about the game.
+monologger is an web application where you can keep track of your video gaming journey. If you play games, chances are you have a backlog of games. Even though you might not get to those games soon, you can at least keep track of them. When you do get to those games, you are able to add them to your library, track your hours, set your play status, rate it from 1 to 10, and write notes about the game.
 
 ## Features
 
