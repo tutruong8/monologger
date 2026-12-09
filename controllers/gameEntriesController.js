@@ -8,7 +8,9 @@ import {
     deleteGameEntry
   } from '../model/gameEntriesModel.js';
 
-  import {createHttpError} from '@/lib/httpError';
+import {getGame} from '@/lib/igdb.js';
+
+import {createHttpError} from '@/lib/httpError';
 
 const statuses = ['backlog', 'playing', 'completed', 'dropped'];
 
@@ -67,11 +69,18 @@ async function getOne(user, id) {
 
 async function add(user, body) {
   const igdbId = validateId(body.igdbId);
-  if (!body.title) {
-    throw createHttpError(400, 'Missing required fields: igdbId and title are required');
+  const game = await getGame(igdbId);
+  if (!game) {
+    throw createHttpError(404, 'Game not found on IGDB');
   }
   try {
-    const newGameEntry = await createGameEntry(user.id, igdbId, body.title, body.coverImageId, body.releaseYear);
+    const newGameEntry = await createGameEntry(
+      user.id,
+      igdbId,
+      game.title,
+      game.coverImageId,
+      game.releaseYear
+    );
     return newGameEntry;
   } catch (error) {
     if (error.code === '23505') { 
