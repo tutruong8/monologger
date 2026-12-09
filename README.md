@@ -143,4 +143,4 @@ Import the repository into Vercel, add the same six environment variables, and a
 
 ## Author
 
-Built by **tutruong** · [GitHub: tutruong8](https://github.com/tutruong8)
+Built by **Travis Tú Trương** · [GitHub: tutruong8](https://github.com/tutruong8)
