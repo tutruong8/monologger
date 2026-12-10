@@ -13,7 +13,7 @@ export default async function Home() {
           <p className="eyebrow">Your single game journal</p>
           <h1>Keep the games you love memorable.</h1>
           <p>
-            Your backlog is never ending, but the memories you made with the games you did play are ones that should be remembered internally. Now, you can use monologger to keep track of that backlog, save your thoughts, and remember the games you loved. Sign in to get started!
+            Your backlog is never ending, but the memories you made with the games you did play are ones that should be remembered eternally. Now, you can use monologger to keep track of that backlog, save your thoughts, and remember the games you loved. Sign in to get started!
           </p>
           <Link className="button-link" href="/search">Explore games</Link>
         </section>
